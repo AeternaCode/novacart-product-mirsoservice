@@ -64,6 +64,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                             .buildDetails(request)
             );
 
+            log.info("Authenticated email: {}", email);
+            log.info("JWT role: {}", role);
+            log.info("Granted authorities: {}",
+                    userDetails.getAuthorities());
+
             SecurityContextHolder.getContext().setAuthentication(authentication);
         }
         filterChain.doFilter(request,response);
